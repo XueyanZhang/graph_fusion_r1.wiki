@@ -7,7 +7,7 @@
     2. 目前的图融合的研究有无尝试用大模型的？
 
 # 日志
-20260131:
+## 20260131:
 1. PyTorch compile tutorial
 - Speedup 
 - Comparison to TorchScript

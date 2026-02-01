@@ -6,6 +6,65 @@
     1. 目前图融合的paper是在哪个阶段？
     2. 目前的图融合的研究有无尝试用大模型的？
 
+# 日志
+20260131:
+1. PyTorch compile tutorial
+- Speedup 
+- Comparison to TorchScript
+
+2. 阅读Scheduler.fuse_nodes()代码片段，理解整个fuse的过程
+```
+fuse_nodes(nodes)
+		-> fuse_nodes_once
+		# 运行最多10轮
+		# 如果fuse一次还是一样长度，或者长度为1提前停止
+				-> get_possible_fusions():
+						-> check_all_pairs * 
+						# 遍历图中的节点，根据是否共享读写缓冲区（Buffer）等条件，找出所有可能被融合的节点对。
+						# 便利用了窗口pytorch中默认最大上下64个nodes，也就是说长度为n的nodes，最多只会有64*n个可能的pairs。
+								-> can_fuse(node1, node2)
+								# 如果判断为真，那么就会将这个pair加入到possible_fusions中
+								# 如果判断为否，那么我们会判断如国node2是一个is_template或者是is_foreach的话会再验证一次(node2,或者node1)
+								# 不太懂原因：大概是template和foreach是容器node所以可以包容之前的node把之前的node撞进来		
+								# 判定失败的原因: 
+								# 1. node1 = node2
+								# 2. 特殊节点：FusedMixOrderReductions
+								# 3. template 的“快速放行通道” 判定为true
+								# 4. GroupedSchedulerNode：禁止再 fuse
+								# 5. 顺序依赖检查(很重要)
+								# ....很多检查共8大类判断(没有仔细看完)
+						-> 第一个loop:
+						# 对每个fusable_node, 将node根据它所处的buffer_names(可能不止一个)添加到buffer_names_grouping这个dict里面
+						# 因为如果两个 node 根本不共享任何 buffer 那它们很可能 fusion 没收益，甚至没意义
+						-> 第二个loop:
+						# 在每个 buffer 组里尝试 fusion, check_all_pairs()
+						-> 第三个loop:
+						# config.aggressive_fusion当这个参数打开时才会运行
+						# 按照node.group分一次组(调度器认为这些 node 本来就属于一个更大的逻辑单元)
+						-> get_possible_fusions_with_highest_priority 收尾 *
+						# 将重复的pairs(注意这里虽然pair是重复的，重复的原因是因为可能是一个buffer.group中的，
+						# 也可能是一个node.group中的，这样选出来的候选pairsfusion的方式会不同)
+						# 这个function主要是为了挑选出最合适的没有重复的一组node pairs
+								-> get_backend(device).get_fusion_pair_priority(node1, node2)
+								# 分组priority的核心方程，没仔细看，感觉是个API接口，给后端backend(CPU/CUDA)
+								# 先找到当前device的backend，然后动态去调用backend的get_fusion_pair_priority
+								# 注意这个文档里的get_fusion_pair_priority，默认返回0，但是这个地方是动态调用
+						-> score_fusion_key
+						# 对highest_priority组中的node进行score
+						# 对每一个候选融合对，使用 V.choices.score_fusion() 计算一个优先级分数。
+						# 该分数通常基于融合后可以节省的内存带宽。所有候选对根据分数从高到低排序。
+								-> V.choices.score_fusion()
+								# Our current score is based on:
+				        # The type of fusion (template/reduction/etc)
+				        # Estimate of the saved memory operations
+				        # Fusions closer together in original graph order
+				-> _try_fusion_pairs
+				# 没仔细看，真正的尝试候选融合node pair的地方
+				# 前面score_fusion_key出来的顺序非常非常重要因为顺序代表了融合的先后
+				# 比如我们有候选(A,B); (B,C)先融合了(A,B)那就没有办法再融合(B,C)了。
+```
+3. 制作PyTorch Graph Fusion Visualizer
+4. Fusion 搜索导致编译时间爆炸: https://github.com/pytorch/pytorch/issues/154652
 
 # Reading Materials:
 

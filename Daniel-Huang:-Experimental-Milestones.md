@@ -16,6 +16,7 @@ TODO:
 1. 添加GPU运行时间的计算在原本的三个简单测试模型上尝试跑出GPU运行时间
 2. 测试Computer Vision类下面的六个模型的运行时间和收集融合前的图和融合后的图
 3. 完善excel表格
+4. 研究Seepup across one benchmark through different model是如何计算的: https://dev-discuss.pytorch.org/t/torchinductor-a-pytorch-native-compiler-with-define-by-run-ir-and-symbolic-shapes/747
  
 
 # 日志
@@ -77,6 +78,13 @@ fuse_nodes(nodes)
 ```
 3. 制作PyTorch Graph Fusion Visualizer
 4. Fusion 搜索导致编译时间爆炸: https://github.com/pytorch/pytorch/issues/154652
+
+## 20260212:
+1.  TorchInductor Benchmark Speedup 计算方式总结: 
+- Geometric mean speedup over eager (of passing models)
+- 先对**每个成功运行的模型**计算 **speedup = eager 时间 / compiler 时间**
+- **只保留通过（passing）的模型**
+- 对这些 speedup 取**几何平均（geometric mean）**作为总体提升
 
 # Reading Materials:
 

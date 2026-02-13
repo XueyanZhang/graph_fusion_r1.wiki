@@ -85,6 +85,7 @@ fuse_nodes(nodes)
 - 先对**每个成功运行的模型**计算 **speedup = eager 时间 / compiler 时间**
 - **只保留通过（passing）的模型**
 - 对这些 speedup 取**几何平均（geometric mean）**作为总体提升
+2. 在跑torchbenchmark遇到有些模型的数据集没有生成，需要在torchbench里面run python install.py，但是遇到了customer本地PyTorch版本不支持的情况，解决办法是我换了个conda环境install了官方版本的pytorch成功下载了再切换回了原环境。
 
 # Reading Materials:
 

@@ -92,7 +92,7 @@ fuse_nodes(nodes)
 2. https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/compile/programming_model.dynamo_core_concepts.html 
 3. https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_dynamo_overview.html
 4. A torch compile tool written by Tsinghua University: https://github.com/thuml/depyf
-5. https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html 
+5. torch.compile教程以及记时工具: https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html 
 6. https://blog.vllm.ai/2025/08/20/torch-compile.html
 
 20260212:

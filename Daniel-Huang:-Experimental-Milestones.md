@@ -80,10 +80,16 @@ fuse_nodes(nodes)
 
 20260125:
 
-1. https://dev-discuss.pytorch.org/t/torchinductor-a-pytorch-native-compiler-with-define-by-run-ir-and-symbolic-shapes/747
+1. Tables for diffrent Benchmark: https://dev-discuss.pytorch.org/t/torchinductor-a-pytorch-native-compiler-with-define-by-run-ir-and-symbolic-shapes/747
 2. https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/compile/programming_model.dynamo_core_concepts.html 
 3. https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_dynamo_overview.html
 4. A torch compile tool written by Tsinghua University: https://github.com/thuml/depyf
 5. https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html 
 6. https://blog.vllm.ai/2025/08/20/torch-compile.html
+
+20260212:
+
+1. TorchBench: https://arxiv.org/abs/2304.14226
+2. can_fuse 流程深度解析: https://www.cnblogs.com/notlate-cn/p/19423327
+
 

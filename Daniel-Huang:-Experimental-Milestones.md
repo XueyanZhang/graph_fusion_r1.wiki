@@ -8,7 +8,15 @@
     2. 目前的图融合的研究有无尝试用大模型的？
 
 ## 20260212:
+1. 在4090上成功使用GPU + CUDA完整的编译和运行
+2. 制订了Baseline需要的数据表格: https://docs.google.com/spreadsheets/d/1HGdMg4KGY4sAbCvMVkgxJQTXqOVJ0JHVTiblq8VO6hs/edit?gid=0#gid=0
 
+TODO:
+
+1. 添加GPU运行时间的计算在原本的三个简单测试模型上尝试跑出GPU运行时间
+2. 测试Computer Vision类下面的六个模型的运行时间和收集融合前的图和融合后的图
+3. 完善excel表格
+ 
 
 # 日志
 ## 20260131:

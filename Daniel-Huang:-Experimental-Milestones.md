@@ -24,10 +24,10 @@ TODO:
 
 TODO:
 1. 跑更多的实验(解决数据集下载问题)
+2. 研究考虑除了GPU记时，需要加入CPU记时
 2. can_fuse 深度解析阅读
 3. compilerR1: 压缩input, 天然压缩(jason)
 4. Gemini(DeepSeek)测试
-
 
 # 日志
 ## 20260131:

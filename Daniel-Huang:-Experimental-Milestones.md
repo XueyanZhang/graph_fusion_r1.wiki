@@ -17,7 +17,17 @@ TODO:
 2. 测试Computer Vision类下面的六个模型的运行时间和收集融合前的图和融合后的图
 3. 完善excel表格
 4. 研究Seepup across one benchmark through different model是如何计算的: https://dev-discuss.pytorch.org/t/torchinductor-a-pytorch-native-compiler-with-define-by-run-ir-and-symbolic-shapes/747
- 
+
+## 20260213
+1. 调整了Paper大表的结构
+2. 大模型的input会是ir_pre_fusion.txt，input可以仿照compilerR1的压缩input的方法来防止模型上下文限制，可以再仔细阅读compilerR1
+
+TODO:
+1. 跑更多的实验(解决数据集下载问题)
+2. can_fuse 深度解析阅读
+3. compilerR1: 压缩input, 天然压缩(jason)
+4. Gemini(DeepSeek)测试
+
 
 # 日志
 ## 20260131:
